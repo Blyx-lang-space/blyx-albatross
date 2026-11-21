@@ -1,10 +1,14 @@
-<img src="assets/logo.png" width="112" height="112" alt="Albatross logo">
+<img src="assets/logo.png" width="112" height="112" alt="An ivory albatross glides diagonally on long black-tipped wings.">
 
 # Albatross
 
 Estimate a build forest's scheduling lower bound from dependencies and worker capacity. This Blyx workflow framework is part of the packaging and code quality collection.
 
 Adding workers cannot shorten a serial dependency chain. Compare total work with the longest dependency path before sizing a build pool. [Python, topological sorting](https://docs.python.org/3/library/graphlib.html)
+
+## Editor extension
+
+Install **RahulChaube.blyx-albatross** to run the worked example and use the framework’s function completions in a Blyx file. Open an empty `.blyx` file, enter `blyx-albatross-demo`, then choose **Blyx: Run File**. [Editor downloads](https://www.blyx-lang.space/packages/albatross#editor) · [Download the extension](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-albatross-0.1.0.vsix) · [Starter with framework source](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-albatross-starter-0.1.0.zip)
 
 ## Install and run
 
@@ -82,7 +86,7 @@ This release includes identical copies of both library modules so a tagged clone
 
 ## Verification and contributions
 
-The regression suite in [tests.blyx](tests.blyx) checks the example, boundary cases and invalid inputs. Include a short reproducer and your compiler version in [an issue](https://github.com/Rahulchaube1/blyx-albatross/issues). The source is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE). The package artwork uses [Lucide icons](https://lucide.dev/license); see [artwork notices](assets/NOTICE.txt).
+The regression suite in [tests.blyx](tests.blyx) checks the example, boundary cases and invalid inputs. Include a short reproducer and your compiler version in [an issue](https://github.com/Rahulchaube1/blyx-albatross/issues). The source is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE). The [artwork notice](assets/NOTICE.txt) records credits for earlier editions.
 
 ## Connect with Rahul Chaube
 
