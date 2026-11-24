@@ -1,0 +1,35 @@
+use std::cli;
+use std::text;
+use train_memory;
+
+fn scale_uint(value: str) -> i64 {
+    let mut s = value; let mut n = 0;
+    if s == "" { stderr_line("Expected a nonnegative decimal integer"); process_exit(2); }
+    while s != "" {
+        let mut d = 0;
+        while d < 10 && !text_starts(s,int_text(d)) { d += 1; }
+        if d == 10 || n > (9223372036854775807-d)/10 { stderr_line("Expected a nonnegative i64"); process_exit(2); }
+        n = n*10+d; s = text_after(s,int_text(d));
+    }
+    n
+}
+
+fn scale_need(ok: bool) { if !ok { stderr_line("Invalid arguments. See --help"); process_exit(2); } }
+
+pub fn scale_command(argv: arglist) -> bool {
+    if args_len(argv) == 0 { return false; }
+    let cmd = args_at(argv,0);
+    if cmd == "--version" { println!("albatross 0.2.0"); return true; }
+    if cmd != "state" && cmd != "min-ranks" { return false; }
+    let mut result = -1;
+    if cmd == "state" {
+        scale_need(args_len(argv) == 8);
+        result = albatross_state_bytes(scale_uint(args_at(argv,1)),scale_uint(args_at(argv,2)),scale_uint(args_at(argv,3)),scale_uint(args_at(argv,4)),scale_uint(args_at(argv,5)),scale_uint(args_at(argv,6)),scale_uint(args_at(argv,7)));
+    } else {
+        scale_need(args_len(argv) == 9);
+        result = albatross_min_ranks(scale_uint(args_at(argv,1)),scale_uint(args_at(argv,2)),scale_uint(args_at(argv,3)),scale_uint(args_at(argv,4)),scale_uint(args_at(argv,5)),scale_uint(args_at(argv,6)),scale_uint(args_at(argv,7)),scale_uint(args_at(argv,8)));
+    }
+    if result < 0 { stderr_line("Invalid dimensions, overflow or no feasible allocation"); process_exit(2); }
+    println!(result);
+    true
+}

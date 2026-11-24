@@ -1,0 +1,7 @@
+use train_memory;
+
+fn main() {
+    let parameters = 2199023255552;
+    println!(albatross_state_bytes(parameters,512,0,3,2,2,12));
+    println!(albatross_min_ranks(parameters,3,2,2,12,85899345920,17179869184,4096));
+}

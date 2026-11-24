@@ -1,0 +1,31 @@
+// Exact per-rank tensor payloads under balanced, contiguous partitioning.
+// A negative result signals an invalid request or signed 64-bit overflow.
+fn ab_add_array(total: i64, count: i64, width: i64) -> i64 {
+    if total < 0 || count < 0 || width < 0 { return -1; }
+    if width == 0 { return total; }
+    if count > (9223372036854775807-total)/width { return -1; }
+    total+count*width
+}
+pub fn albatross_state_bytes(parameters: i64, ranks: i64, rank: i64, stage: i64, weight_bytes: i64, grad_bytes: i64, optimizer_bytes: i64) -> i64 {
+    if parameters <= 0 || ranks <= 0 || rank < 0 || rank >= ranks || stage < 0 || stage > 3 || weight_bytes <= 0 || grad_bytes <= 0 || optimizer_bytes < 0 { return -1; }
+    let mut local = parameters/ranks;
+    if rank < parameters%ranks { local += 1; }
+    let mut w = parameters; let mut g = parameters; let mut o = parameters;
+    if stage >= 1 { o = local; }
+    if stage >= 2 { g = local; }
+    if stage >= 3 { w = local; }
+    ab_add_array(ab_add_array(ab_add_array(0,w,weight_bytes),g,grad_bytes),o,optimizer_bytes)
+}
+pub fn albatross_min_ranks(parameters: i64, stage: i64, weight_bytes: i64, grad_bytes: i64, optimizer_bytes: i64, device_bytes: i64, reserved_bytes: i64, max_ranks: i64) -> i64 {
+    if reserved_bytes < 0 || device_bytes <= reserved_bytes || max_ranks < 1 { return -1; }
+    let limit = device_bytes-reserved_bytes;
+    let at_max = albatross_state_bytes(parameters,max_ranks,0,stage,weight_bytes,grad_bytes,optimizer_bytes);
+    if at_max < 0 || at_max > limit { return -1; }
+    let mut lo = 1; let mut hi = max_ranks;
+    while lo < hi {
+        let mid = lo+(hi-lo)/2;
+        let bytes = albatross_state_bytes(parameters,mid,0,stage,weight_bytes,grad_bytes,optimizer_bytes);
+        if bytes >= 0 && bytes <= limit { hi = mid; } else { lo = mid+1; }
+    }
+    lo
+}

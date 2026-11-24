@@ -1,12 +1,15 @@
 use std::cli;
 use console;
+use scale_cli;
 use albatross;
 
 fn main() {
     let argv = cli_args();
+    if scale_command(argv) { return; }
     let count = args_len(argv);
     if count == 1 && args_at(argv, 0) == "--help" {
         println!("Estimate a build forest's scheduling lower bound from dependencies and worker capacity.");
+        println!("state PARAMS RANKS RANK STAGE W G OPT | min-ranks PARAMS STAGE W G OPT DEVICE RESERVE MAX_RANKS");
         println!("Usage: albatross parents durations workers");
         println!("Vector arguments are comma-separated; use [] for an empty vector.");
         return;

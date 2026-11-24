@@ -1,8 +1,8 @@
 {
   "name": "blyx-albatross",
   "displayName": "Blyx Albatross",
-  "description": "Estimate a build forest's scheduling lower bound from dependencies and worker capacity.",
-  "version": "0.1.0",
+  "description": "Estimate scheduling bounds and calculate per-worker memory for sharded training in Blyx.",
+  "version": "0.2.0",
   "publisher": "RahulChaube",
   "license": "(MIT OR Apache-2.0)",
   "icon": "logo.png",
@@ -40,7 +40,7 @@
       {
         "id": "albatross.start",
         "title": "Get started with Albatross",
-        "description": "Estimate a build forest's scheduling lower bound from dependencies and worker capacity.",
+        "description": "Estimate scheduling bounds and calculate per-worker memory for sharded training in Blyx.",
         "steps": [
           {
             "id": "run",
@@ -48,6 +48,14 @@
             "description": "Create an empty .blyx file, insert blyx-albatross-demo and choose **Blyx: Run File**.\n[Open the documentation](https://www.blyx-lang.space/packages/albatross)",
             "media": {
               "markdown": "walkthrough.md"
+            }
+          },
+          {
+            "id": "scale",
+            "title": "Budget a sharded model",
+            "description": "Extract the starter. With the documented compiler revision installed, run the scale example task.\n[Open the experiment](https://www.blyx-lang.space/articles/training-in-factors)",
+            "media": {
+              "markdown": "scale.md"
             }
           }
         ]

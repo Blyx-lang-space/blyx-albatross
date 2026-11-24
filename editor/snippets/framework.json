@@ -288,5 +288,19 @@
     "prefix": "blyx-albatross-albatross_schedule",
     "body": "albatross_schedule(${1:parents}, ${2:durations}, ${3:workers})$0",
     "description": "Returns [critical path, total work, lower bound with given workers, deepest stage count]. The capacity bound assumes divisible worker time; actual nonpreemptive schedules can take longer."
+  },
+  "Albatross — Budget a sharded model": {
+    "prefix": "blyx-albatross-scale",
+    "isFileTemplate": true,
+    "body": [
+      "use vendor::albatross::train_memory;",
+      "",
+      "fn main() {",
+      "    let parameters = 2199023255552;",
+      "    println!(albatross_state_bytes(parameters,512,0,3,2,2,12));",
+      "    println!(albatross_min_ranks(parameters,3,2,2,12,85899345920,17179869184,4096));",
+      "}"
+    ],
+    "description": "Run inside the Albatross starter using the pinned native compiler."
   }
 }
