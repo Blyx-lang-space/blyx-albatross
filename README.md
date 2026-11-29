@@ -6,6 +6,9 @@ Estimate a build forest's scheduling lower bound from dependencies and worker ca
 
 Adding workers cannot shorten a serial dependency chain. Compare total work with the longest dependency path before sizing a build pool. [Python, topological sorting](https://docs.python.org/3/library/graphlib.html)
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-albatross](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-albatross.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-albatross)
+
 ## Per-worker model-state memory
 
 Size balanced model-state shards across workers and find the fewest ranks that meet a device memory budget. [Commands and worked example](https://github.com/Rahulchaube1/blyx-albatross/blob/v0.2.0/SCALE.md) · [Measurements and source data](https://www.blyx-lang.space/articles/training-in-factors)
