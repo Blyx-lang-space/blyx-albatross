@@ -19,7 +19,7 @@ fn scale_need(ok: bool) { if !ok { stderr_line("Invalid arguments. See --help");
 pub fn scale_command(argv: arglist) -> bool {
     if args_len(argv) == 0 { return false; }
     let cmd = args_at(argv,0);
-    if cmd == "--version" { println!("albatross 0.2.0"); return true; }
+    if cmd == "--version" { println!("albatross 0.2.2"); return true; }
     if cmd != "state" && cmd != "min-ranks" { return false; }
     let mut result = -1;
     if cmd == "state" {
