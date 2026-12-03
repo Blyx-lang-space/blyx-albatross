@@ -1,3 +1,4 @@
+use batch_file;
 use std::cli;
 use console;
 use scale_cli;
@@ -5,9 +6,14 @@ use albatross;
 
 fn main() {
     let argv = cli_args();
+    if args_len(argv) > 0 && args_at(argv, 0) == "batch" {
+        if args_len(argv) != 2 { stderr_line("Usage: albatross batch FILE.tsv"); process_exit(2); }
+        process_exit(albatross_batch_file(args_at(argv, 1)));
+    }
     if scale_command(argv) { return; }
     let count = args_len(argv);
     if count == 1 && args_at(argv, 0) == "--help" {
+        println!("albatross batch FILE.tsv");
         println!("Estimate a build forest's scheduling lower bound from dependencies and worker capacity.");
         println!("state PARAMS RANKS RANK STAGE W G OPT | min-ranks PARAMS STAGE W G OPT DEVICE RESERVE MAX_RANKS");
         println!("Usage: albatross parents durations workers");

@@ -1,0 +1,7 @@
+use batch;
+
+fn main() {
+    println!(albatross_batch_header());
+    println!(albatross_batch_record("-1,0,0,2\t1,3,2,5\t2.0"));
+    println!(albatross_batch_record("-1,-1,-1\t5,5,5\t1.0"));
+}
